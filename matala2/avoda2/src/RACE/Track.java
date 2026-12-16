@@ -1,4 +1,4 @@
-package RACE;
+package Race.avoda2.src.RACE;
 
 public class Track {
 
@@ -12,4 +12,4 @@ public class Track {
         return finishedRacers;
     }
 }
-/ddd
+

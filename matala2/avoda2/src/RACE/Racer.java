@@ -1,7 +1,7 @@
-package RACE;
+package Race.avoda2.src.RACE;
 
 public class Racer implements Runnable{
-    private static int globId = 1;
+    private static int globalId = 1;
 
     private int id;
     private int speed;
@@ -19,25 +19,24 @@ public class Racer implements Runnable{
             if (distance > 100){
                 distance = 100;
             }
-            system.out.println("Runner"+id+"ran"+distance+"meters");
+            System.out.println("Runner"+id+"ran"+distance+"meters");
             try {
-                thread.sleep(100)
-            }catch (interruptedException e){
+                Thread.sleep(100);
+            }catch (InterruptedException e){
                 e.printStackTrace();
             }
         }
-        int place = track.racerFinished;
-if (place == 1)
-    system.out.println("Runner"+id+"finished 1st")
-        system.out.println("Runner"+id+"finished 2nd")
-        system.out.println("Runner"+id+"finished 3rd")
-else
-        system.out.println("Runner"+id+"finished"+place+"th")
+        int place = track.racerFinished();
+        if (place == 1) {
+            System.out.println("Runner" + id + "finished 1st");
+            System.out.println("Runner" + id + "finished 2nd");
+            System.out.println("Runner" + id + "finished 3rd");
+        }else
+            System.out.println("Runner"+id+"finished"+place+"th");
     }
-    @override
+    @Override
     public void run(){
         go();
     }
 
 }
-/ddd
