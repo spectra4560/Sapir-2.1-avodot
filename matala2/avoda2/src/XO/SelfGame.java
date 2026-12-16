@@ -1,6 +1,6 @@
 package XO;
 
-public class SelfGame {
+public class SelfGame extends Game{
 
 
 

@@ -1,6 +1,6 @@
 package XO;
 
-public class UserPlayer implements Runnable{
+public class UserPlayer extends Player {
 
 
 

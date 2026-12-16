@@ -1,5 +1,6 @@
 package XO;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 
 public abstract class Game {
@@ -36,17 +37,17 @@ public abstract class Game {
     }
 
 
-    public synchronized void getFreeCells(){
-        for (int i=0; i<gameBoard.length; i++){
-            for (int j=0; j<gameBoard[i].length; j++){
-                if(gameBoard[i][j].equals("X") || gameBoard[i][j].equals("O")){
-                    System.out.print("|||");
-                }else{
-                    System.out.print("  ");
+    public synchronized ArrayList<Cell> getFreeCells(){
+        ArrayList<Cell> freeCells = new ArrayList<>();
+
+        for (int i=0; i<gameBoard.length; i++) {
+            for (int j = 0; j < gameBoard[i].length; j++) {
+                if (gameBoard[i][j].equals(" ")) {
+                    freeCells.add(new Cell(i, j));
                 }
             }
-            System.out.println();
         }
+        return freeCells;
     }
 
     public synchronized void setPlayerChoice(int x, int y, String value){
