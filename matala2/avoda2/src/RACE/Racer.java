@@ -1,4 +1,4 @@
-package Race.avoda2.src.RACE;
+package RACE;
 
 public class Racer implements Runnable{
     private static int globalId = 1;

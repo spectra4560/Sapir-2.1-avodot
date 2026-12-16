@@ -1,4 +1,4 @@
-package Race.avoda2.src.RACE;
+package RACE;
 
 public class Track {
 
