@@ -1,39 +1,52 @@
 package RACE;
 import java.util.Scanner;
 
+public class Main {
 
-public class Main{
-
-
-    public static void main(string[] args) {
+    public static void main(String[] args) throws InterruptedException {
 
         Scanner input = new Scanner(System.in);
-
         Track track = new Track();
-        System.out.print("Enter number of racers");
-        int numOfRacers = input.nextInt();
 
-        while (numOfRacers <= 0) {
-            System.out.println("Invalid number of racers!");
-            System.out.print("Enter number of racers:");
-            numOfRacers = input.nextInt();
+        System.out.println("Enter number of racers:");
+        int num = input.nextInt();
+
+        while (num <= 0) {
+            System.out.println("Enter a positive number:");
+            num = input.nextInt();
         }
-        for (int i = 0; i < numOfRacers; i++) {
-            int speed;
-            do {
-                System.out.print("Enter speed for racer" + (i + 1) + "(1-10)");
+
+        Thread[] threads = new Thread[num];
+
+        // Create racers
+        for (int i = 0; i < num; i++) {
+
+            System.out.println("Enter speed for runner " + (i + 1) + ":");
+            int speed = input.nextInt();
+
+            while (speed <= 0) {
+                System.out.println("Invalid speed! Enter again:");
                 speed = input.nextInt();
-                if (speed < 1 || speed > 10) {
-                    System.out.println("invalid speed");
-                }
-                Racer racer = new Racer(speed, track);
-                Thread t = new Thread(racer);
-                t.start();
             }
-            input.close();
+
+            Racer racer = new Racer(speed, track);
+            threads[i] = new Thread(racer);
         }
-    }
-            }
+
+        System.out.println("Race started!");
+
+        // Start all racers
+        for (int i = 0; i < num; i++) {
+            threads[i].start();
         }
+
+        // Wait for all racers to finish
+        for (int i = 0; i < num; i++) {
+            threads[i].join();
+        }
+
+        System.out.println("All racers finished!");
+
+        input.close();
     }
 }

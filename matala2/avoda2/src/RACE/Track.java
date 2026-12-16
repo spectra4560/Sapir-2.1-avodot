@@ -2,7 +2,7 @@ package RACE;
 
 public class Track {
 
-    private int finishedRacers;
+    private int finishedRacers = 0;
 
     public Track(){
         finishedRacers = 0;
