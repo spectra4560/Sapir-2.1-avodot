@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Main{
 
 
-    public static void main(string[] args) {
+    public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
 
@@ -23,9 +23,9 @@ public class Main{
             do {
                 System.out.print("Enter speed for racer" + (i + 1) + "(1-10)");
                 speed = input.nextInt();
-                if (speed < 1 || speed > 10) {
-                    System.out.println("invalid speed");
-                }
+                    if (speed < 1 || speed > 10) {
+                        System.out.println("invalid speed");
+                    }
                 Racer racer = new Racer(speed, track);
                 Thread t = new Thread(racer);
                 t.start();
