@@ -12,7 +12,7 @@ public class Main {
         Thread tami = new Thread(new StockReaderThread("Tami Tan", stockServer));
         Thread tim = new Thread(new StockReaderThread("Tim Sroli", stockServer));
         Thread sima = new Thread(new StockReaderThread("Sima Dids", stockServer));
-
+as
 
         tami.start();
         tim.start();
