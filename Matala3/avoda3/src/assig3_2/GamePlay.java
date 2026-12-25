@@ -9,8 +9,11 @@ public class GamePlay {
 
 
     public void makeCoinAvail(boolean val){
-        if(coin_available){
+        if(val){
+            coin_available = true;
             notifyAll();
+        }else{
+            coin_available = false;
         }
     }
 

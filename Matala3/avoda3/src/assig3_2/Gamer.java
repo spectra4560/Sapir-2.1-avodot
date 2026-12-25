@@ -1,9 +1,12 @@
 package assig3_2;
 
-public class Gamer {
+public class Gamer extends Runnable{
     private int goodFlipsCounter=0;
-    GamePlay gamePlay = new GamePlay();
+    GamePlay gamePlay;
 
+    Gamer(GamePlay gamePlay){
+        this.gamePlay = gamePlay;
+    }
 
     public void play(){
         try {
@@ -16,5 +19,10 @@ public class Gamer {
 
     public int getScore(){
         return goodFlipsCounter;
+    }
+
+    @Override
+    public void run(){
+        play();
     }
 }
