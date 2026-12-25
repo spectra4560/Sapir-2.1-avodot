@@ -9,13 +9,12 @@ public class GamePlay {
 
 
     public void makeCoinAvail(boolean val){
-
         if(coin_available){
             notifyAll();
         }
     }
 
-    public int flipcoin(){
+    public synchronized int flipcoin(){
         if(!coin_available){
             try {
                 while(!coin_available){
@@ -32,8 +31,14 @@ public class GamePlay {
             int num = ThreadLocalRandom.current().nextInt(2);
             coin_available =true;
             notifyAll();
+            return num;
         }
-        return  num;
+        return 0;
+    }
+
+
+    public synchronized int getNumOfRounds(){
+        return rounds_counter;
     }
 
 
