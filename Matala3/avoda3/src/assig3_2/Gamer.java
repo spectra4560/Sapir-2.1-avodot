@@ -10,7 +10,7 @@ public class Gamer implements Runnable{
 
     public void play(){
         try {
-            while(!Thread.interrupted() && gamePlay.getNumOfRounds() <= 10){
+            while(!Thread.interrupted() && gamePlay.getNumOfRounds() < 10){
                 goodFlipsCounter += gamePlay.flipcoin();
                 Thread.currentThread().sleep(1000);
             }
