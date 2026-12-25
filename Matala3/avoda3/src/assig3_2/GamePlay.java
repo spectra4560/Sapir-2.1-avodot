@@ -8,7 +8,7 @@ public class GamePlay {
 
 
 
-    public void makeCoinAvail(boolean val){
+    public synchronized void makeCoinAvail(boolean val){
         if(val){
             coin_available = true;
             notifyAll();
@@ -18,15 +18,16 @@ public class GamePlay {
     }
 
     public synchronized int flipcoin(){
-        if(!coin_available){
             try {
                 while(!coin_available){
+                    if(rounds_counter >= 10){
+                        return 0;
+                    }
                     System.out.println(Thread.currentThread().getName()
                                         + " is waiting for coin");
                     wait();
                 }
             }catch(InterruptedException e){}
-        }else{
             System.out.println(Thread.currentThread().getName()
                                 + " is flipping coin");
             coin_available =false;
@@ -35,8 +36,6 @@ public class GamePlay {
             coin_available =true;
             notifyAll();
             return num;
-        }
-        return 0;
     }
 
 

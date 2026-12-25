@@ -1,6 +1,6 @@
 package assig3_2;
 
-public class Judge extends Runnable{
+public class Judge implements Runnable{
     GamePlay gamePlay;
 
     Judge(GamePlay gamePlay){
