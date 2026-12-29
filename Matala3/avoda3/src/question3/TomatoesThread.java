@@ -19,7 +19,4 @@ public class TomatoesThread extends Thread {
             interrupt();
         }
     }
-}{
-        }
-{
 }
